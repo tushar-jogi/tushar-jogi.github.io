@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Jogi – Computational Materials Science</title>
+<meta name="claude:search" content="A personal academic website for a computational materials scientist. It presents research themes in phase-field modelling, dislocation dynamics and crystal plasticity, a scientific software, a filterable publication list with DOI links, career history and contact details. The header shows a drawn alloy microstructure of cuboidal precipitates with dislocation lines in the matrix channels. Similar to a researcher homepage or academic portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, scientific; a researcher's front door.
+   IDEA: an etched metallographic plate: a γ/γ′ micrograph, captioned like a figure.
+   PICTURE: cuboidal γ′ precipitates with red dislocation lines threading the γ channels.
+   COLOUR and TYPE: polished-steel grey ground, graphite ink, EBSD-red accent; Inter Tight titles + Inter.
+   LAYOUT: full-bleed micrograph hero with name plate; themes, publications, career, contact bands. */
+:root{color-scheme:light dark;--bg:light-dark(#eceeed,#121516);--panel:light-dark(#f8f9f8,#1b1f21);--ink:light-dark(#141819,#e7eaea);--mute:light-dark(#566063,#9aa5a8);--line:light-dark(#d3d8d8,#2c3335);--acc:light-dark(#c8243a,#ff5a6e);--g:light-dark(#c4cbcc,#2a3133);--gp:light-dark(#8e9a9d,#5d6b6f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;margin-bottom:12px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover{color:var(--ink)}
+@media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
+</style>
+<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:700;letter-spacing:-.01em}
+.role{font-size:19px;margin:14px 0 18px}.role span{color:var(--mute)}
+.bio{max-width:58ch;margin:0 0 24px}
+.news{margin:0 0 24px;font-size:15.5px;max-width:58ch;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.news span{display:inline-block;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;margin-right:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--panel)}
+.links a:hover,.links a:focus-visible{border-color:var(--acc);outline:none}
+.links a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plate{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+.plate .fig{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--g)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate figcaption{font-size:13.5px;color:var(--mute);padding:10px 4px 2px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.bar i{display:inline-block;width:40px;height:3px;background:var(--ink)}
+.stats{display:flex;gap:28px;margin:28px 0 0;flex-wrap:wrap}
+.stats div{font-size:13.5px;color:var(--mute)}.stats strong{display:block;font:600 28px/1.1 "Inter Tight";color:var(--ink)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.plate{order:-1}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Tushar Jogi</h1>
+    <p class="role">Postdoctoral researcher, computational materials science<br><span>Max Planck Institute for Sustainable Materials, Düsseldorf</span></p>
+    <p class="bio">I build physics-based models that connect how metals and alloys are processed, the microstructures they form, and the properties that follow. My work spans phase-field models of phase transformations, discrete dislocation dynamics, multi-physics crystal plasticity and the scientific software behind them, from GPU solvers to DAMASK. I currently develop constitutive models for hydrogen-sensitive plasticity in FCC and BCC metals.</p>
+    <p class="news"><span>New</span><a href="https://doi.org/10.1016/j.mtla.2026.102971">Translational incompatibility controls dislocation-associated grooves in ordered γ′ precipitates</a>, <em>Materialia</em>, in press.</p>
+    <div class="links">
+      <a class="pri" href="#publications">Publications</a>
+      <a href="https://www.mpie.de/person/134427/2890953">MPI-SusMat profile</a>
+      <a href="https://scholar.google.com/citations?user=IS4y1BwAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/tushar-jogi-phd/">LinkedIn</a>
+      <a href="https://orcid.org/0000-0003-2631-4908">ORCID</a>
+    </div>
+    <div class="stats">
+      <div><strong>75</strong>citations</div>
+      <div><strong>5</strong>h-index</div>
+      <div><strong>4</strong>i10-index</div>
+      <div><strong>12</strong>years in simulation</div>
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 0">Citation figures from Google Scholar, December 2026.</p>
+  </div>
+  <figure class="plate">
+    <div class="fig"><svg id="micro" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of cuboidal gamma-prime precipitates in a gamma matrix, with dislocation lines in the channels"></svg></div>
+    <figcaption><span>γ′ cuboids in a γ matrix, with dislocations (red) in the channels</span><span class="bar"><i></i>0.5 µm</span></figcaption>
+  </figure>
+</div></header>
+
+<style>
+#research{background:var(--panel);border-block:1px solid var(--line)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.theme{background:var(--panel);padding:26px 24px}
+.theme svg{width:56px;height:56px;margin-bottom:14px}
+.theme h3{font-size:21px;font-weight:600;margin-bottom:8px}
+.theme p{margin:0 0 10px;color:var(--mute);font-size:15.5px}
+.theme ul{margin:0;padding-left:18px;font-size:15px}.theme li{margin:3px 0}
+.now{margin-top:28px;padding:22px 24px;border-left:3px solid var(--acc);background:var(--bg)}
+.now h3{font-size:19px;margin-bottom:6px}.now p{margin:0;max-width:75ch}
+</style>
+<section id="research" class="band"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lede">Mesoscale modelling of metals, from the thermodynamics of a moving interface to the collective motion of dislocations, tied together by mechanics.</p>
+  <div class="themes">
+    <article class="theme">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="3" fill="var(--g)"/><path d="M28 8c4 8 2 10 9 13s9 7 3 11-2 10-12 14c-6-6-14-5-14-13s8-6 8-13 3-6 6-12z" fill="var(--gp)"/><path d="M28 8c4 8 2 10 9 13s9 7 3 11-2 10-12 14" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>
+      <h3>Phase-field modelling</h3>
+      <p>Diffuse-interface models of solid-state transformations, with elastic anisotropy and coherency stresses built in.</p>
+      <ul><li>Splitting and dendritic γ′ in superalloys</li><li>Bainite microstructure descriptors in steels</li><li>Spectral–Newton finite-strain microelasticity</li></ul>
+    </article>
+    <article class="theme">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="3" fill="var(--g)"/><rect x="10" y="10" width="15" height="15" rx="2" fill="var(--gp)"/><rect x="31" y="10" width="15" height="15" rx="2" fill="var(--gp)"/><rect x="10" y="31" width="15" height="15" rx="2" fill="var(--gp)"/><rect x="31" y="31" width="15" height="15" rx="2" fill="var(--gp)"/><path d="M6 28c8-2 14 2 22 0s14-2 22 0M28 6c-2 8 2 14 0 22s2 14 0 22" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>
+      <h3>Dislocation dynamics</h3>
+      <p>3D discrete dislocation dynamics of creep in precipitation-strengthened alloys, with climb and superellipsoidal precipitates, and data-driven ways to read the networks that form.</p>
+      <ul><li>Dislocation-associated grooves in ordered γ′</li><li>Interfacial dislocation networks during creep</li><li>Dynamically coupled phase-field and DDD</li><li>Dislocation cartography: unsupervised fingerprints</li></ul>
+    </article>
+    <article class="theme">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="3" fill="var(--g)"/><path d="M4 22 22 4h12L4 34zM4 46 46 4h6v4L8 52H4zM24 52 52 24v12L36 52z" fill="var(--gp)"/><path d="M12 44 44 12" stroke="var(--acc)" stroke-width="2"/></svg>
+      <h3>Crystal plasticity</h3>
+      <p>Multi-physics crystal plasticity that couples slip with chemistry, transformation and damage, implemented in DAMASK.</p>
+      <ul><li>Hydrogen-sensitive plasticity in FCC and BCC metals</li><li>Chemo-mechanical phase-field damage for hydrogen embrittlement</li><li>Finite-strain, spectrally solved micromechanics</li></ul>
+    </article>
+    <article class="theme">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="3" fill="var(--g)"/><g fill="var(--gp)"><circle cx="16" cy="16" r="6"/><circle cx="40" cy="16" r="6"/><circle cx="28" cy="40" r="6"/></g><path d="M16 16h24M16 16l12 24M40 16 28 40" stroke="var(--acc)" stroke-width="2"/></svg>
+      <h3>Materials data &amp; ontologies</h3>
+      <p>Making simulation and process data findable and reusable, as part of the Stahl Digital initiative.</p>
+      <ul><li>Ontology-based workflows for the steel industry</li><li>LLM-supported collaborative ontology design</li></ul>
+    </article>
+  </div>
+  <div class="now">
+    <h3>Current work</h3>
+    <p>A constitutive model for hydrogen-sensitive plasticity in FCC and BCC metals, implemented in DAMASK, and a chemo-mechanically coupled phase-field damage model for hydrogen embrittlement, with A. Kannan, M. Diehl and F. Roters.</p>
+  </div>
+  <p style="margin:22px 0 0;color:var(--mute);font-size:15px">Earlier work also covered phase-field simulations of ferroelectric domain switching in lead-free BZT–BCT and BiFeO₃ systems.</p>
+</div></section>
+
+<style>
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.sw div{border-top:2px solid var(--ink);padding-top:12px}
+.sw h3{font-size:18px;font-weight:600;margin-bottom:6px}.sw p{margin:0;color:var(--mute);font-size:15px}
+.sw small{display:block;margin-top:8px;font-size:13.5px;color:var(--ink)}
+</style>
+<section id="software" class="band"><div class="wrap">
+  <h2>Scientific software</h2>
+  <p class="lede">Most of my models start as solvers I write myself.</p>
+  <div class="sw">
+    <div><h3>GPU phase-field solver</h3><p>Microstructure evolution in Ni-base alloys, with anisotropic elasticity and interfacial energy.</p><small>CUDA · cuFFT</small></div>
+    <div><h3>Discrete dislocation dynamics</h3><p>3D DDD for high-temperature creep, with dislocation climb and superellipsoidal inclusions.</p><small>IIT Hyderabad, 2014–2021</small></div>
+    <div><h3>Equilibrium shape solver</h3><p>Equilibrium precipitate shapes in elastically inhomogeneous, anisotropic two-phase systems.</p><small>CUDA · cuFFT · 2019</small></div>
+    <div><h3>Ferroelastic FFT solver</h3><p>Spectral solver for ferroelastic behaviour in ferroelectric materials.</p><small>FFT · 2014–2020</small></div>
+    <div><h3>Phase-field + DDD coupling</h3><p>A dynamically coupled phase-field and discrete dislocation dynamics model.</p><small>ICAMS, 2021–2023</small></div>
+    <div><h3>DAMASK models</h3><p>Hydrogen-sensitive constitutive laws and finite-strain microelasticity in the Düsseldorf Advanced Material Simulation Kit.</p><small>MPI-SusMat, 2024–</small></div>
+  </div>
+</div></section>
+
+<style>
+#publications{border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pubs{list-style:none;margin:0;padding:0}
+.yr{font:600 15px "Inter Tight";color:var(--mute);padding:22px 0 6px;border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pub h3{font:600 17.5px/1.35 "Inter Tight";grid-column:1}
+.pub .au{grid-column:1;font-size:15px;color:var(--mute)}.pub .au b{color:var(--ink);font-weight:600}
+.pub .ve{grid-column:1;font-size:15px}.pub .ve em{font-style:italic}
+.tag.new{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);margin-left:6px;white-space:nowrap}
+.pub a.doi{grid-column:2;grid-row:1/4;align-self:start;white-space:nowrap;font-size:14.5px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}.pub a.doi{grid-column:1;grid-row:auto}}
+</style>
+<section id="publications" class="band"><div class="wrap">
+  <h2>Publications</h2>
+  <p class="lede">Journal articles, preprints and conference talks, newest first.</p>
+  <div class="chips" role="group" aria-label="Filter by theme" id="chips"></div>
+  <ul class="pubs" id="pubs"></ul>
+</div></section>
+
+<style>
+#career{background:var(--panel);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0;max-width:820px}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl time{font:600 16px "Inter Tight";white-space:nowrap}
+.tl h3{font-size:18px;font-weight:600;margin-bottom:4px}.tl p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.collab{margin-top:30px;max-width:820px}
+.collab p{margin:0;color:var(--mute)}
+</style>
+<section id="career" class="band"><div class="wrap">
+  <h2>Career</h2>
+  <ol class="tl">
+    <li><time>2024 – now</time><div><h3>Postdoctoral Researcher</h3><p>Max Planck Institute for Sustainable Materials, Düsseldorf. Constitutive models for hydrogen-sensitive plasticity in FCC and BCC metals and their implementation in DAMASK; multi-physics crystal plasticity.</p></div></li>
+    <li><time>2021 – 2023</time><div><h3>Postdoctoral Researcher</h3><p>Interdisciplinary Centre for Advanced Materials Simulation (ICAMS), Ruhr-Universität Bochum. Developed a dynamically coupled phase-field and discrete dislocation dynamics model, and dimensional-reduction techniques to describe simulated dislocation networks.</p></div></li>
+    <li><time>2014 – 2021</time><div><h3>PhD, Materials Science and Metallurgical Engineering</h3><p>Indian Institute of Technology Hyderabad. Thesis: <em>Computational Modelling and Simulations of Process–Microstructure–Property Relations in Model Ni-base Superalloys.</em> Built a GPU phase-field solver and a 3D DDD model of creep in superalloys.</p></div></li>
+    <li><time>2010 – 2011</time><div><h3>Graduate Engineer Trainee</h3><p>TATA AutoComp Systems Ltd, Pune.</p></div></li>
+  </ol>
+  <div class="collab">
+    <h3 style="font-size:19px;margin-bottom:6px">Awards</h3>
+    <p>Best Poster/Paper Award, CF-7 Conference on Creep, Fatigue and Creep-Fatigue Interactions, 2016.</p>
+  </div>
+  <div class="collab">
+    <h3 style="font-size:19px;margin-bottom:6px">Collaborators</h3>
+    <p>Franz Roters, Martin Diehl, Philip Eisenlohr, Saswata Bhattacharyya, Abhik Choudhury, Markus Stricker, Ingo Steinbach, Oleg Shchyglo, Soumya Bandyopadhyay, Ranjith Ramadurai and colleagues in the Stahl Digital consortium.</p>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.contact h3{font-size:17px;margin-bottom:6px;color:var(--mute);font-weight:500}
+.contact p{margin:0;font-size:17px}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lede">Open to collaborations on mesoscale modelling of alloys, hydrogen in metals, microstructure-informed plasticity and scientific software.</p>
+  <div class="contact">
+    <div><h3>Address</h3><p>Max Planck Institute for Sustainable Materials<br>Max-Planck-Str. 1<br>40237 Düsseldorf, Germany</p></div>
+    <div><h3>Profiles</h3><p><a href="https://www.mpie.de/person/134427/2890953">MPI-SusMat</a><br><a href="https://orcid.org/0000-0003-2631-4908">ORCID 0000-0003-2631-4908</a><br><a href="https://scholar.google.com/citations?user=IS4y1BwAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/in/tushar-jogi-phd/">LinkedIn</a></p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Tushar Jogi</div></footer>
+
+<script>
+{
+const P=[
+ {y:2026,t:"Translational incompatibility controls dislocation-associated grooves in ordered γ′ precipitates",a:"T. Jogi",v:"Materialia, 102971",d:"10.1016/j.mtla.2026.102971",k:"dd",press:1},
+ {y:2026,t:"A spectral–Newton finite-strain microelasticity framework for coherent transformations",a:"T. Jogi, P. Eisenlohr, F. Roters",v:"Computational Materials Science 271, 114803",d:"10.1016/j.commatsci.2026.114803",k:"pf"},
+ {y:2026,t:"A 2D and 3D microstructural descriptor approach to bainitic steels: Insights from phase-field simulations",a:"D. K. Nerella, T. Jogi, O. Gülbay, M. A. Ali, O. Shchyglo, I. Steinbach",v:"Acta Materialia, 122340",d:"10.1016/j.actamat.2026.122340",k:"pf"},
+ {y:2026,t:"A chemo-mechanically coupled phase-field damage model for simulating hydrogen embrittlement",a:"A. Kannan, M. Diehl, T. Jogi, F. Roters",v:"Materials Science and Engineering Congress 2026, Darmstadt",k:"h",talk:1},
+ {y:2025,t:"Dislocation cartography: Representations and unsupervised classification of dislocation networks with unique fingerprints",a:"B. Udofia, T. Jogi, M. Stricker",v:"APL Machine Learning 3 (1)",d:"10.1063/5.0224710",k:"dd"},
+ {y:2025,t:"StahlDigital: Ontology-based workflows for the steel industry",a:"F. Roters, A. Aslam, Y. Bai, … T. Jogi, … D. Helm",v:"Advanced Engineering Materials 27 (8), 2402148",d:"10.1002/adem.202402148",k:"data"},
+ {y:2025,t:"LLM-supported collaborative ontology design for data and knowledge management platforms",a:"J. Kampars, G. Mosāns, T. Jogi, F. Roters, N. Vajragupta",v:"Frontiers in Big Data 8, 1676477",d:"10.3389/fdata.2025.1676477",k:"data"},
+ {y:2025,t:"Studying hydrogen embrittlement with DAMASK",a:"A. Kannan, M. Diehl, T. Jogi, S. Roongta, F. Roters",v:"5th International Conference on Metals & Hydrogen, Ghent",k:"h",talk:1},
+ {y:2024,t:"Splitting instability in superalloys: A phase-field study",a:"T. Jogi, S. Shenoy, R. Sankarasubramanian, A. Choudhury, S. Bhattacharyya",v:"arXiv preprint 2401.13151",u:"https://arxiv.org/abs/2401.13151",k:"pf",pre:1},
+ {y:2023,t:"Role of electrostriction on domain switching near the morphotropic phase region in a ferroelectric solid solution: Thermodynamic analysis and phase-field simulations",a:"S. Bandyopadhyay, S. M. Vaishnavi, T. Jogi, R. Ramadurai, S. Bhattacharyya",v:"Physical Review B 108 (13), 134116",d:"10.1103/PhysRevB.108.134116",k:"fe"},
+ {y:2021,t:"Interfacial dislocation network in precipitation strengthened alloys during creep: a discrete dislocation dynamics (DDD) study in three dimensions",a:"T. Jogi, S. Bhattacharyya",v:"Modelling and Simulation in Materials Science and Engineering 29 (3), 035010",d:"10.1088/1361-651X/abe0a8",k:"dd"},
+ {y:2021,t:"Computational modelling and simulations of process–microstructure–property relations in model Ni-base superalloys",a:"T. Jogi",v:"PhD thesis, IIT Hyderabad",k:"pf",thesis:1},
+ {y:2021,t:"Formation of solid-state dendrites under the influence of coherency stresses: A diffuse interface approach",a:"B. Bhadak, T. Jogi, S. Bhattacharyya, A. Choudhury",v:"arXiv preprint 2101.09964",u:"https://arxiv.org/abs/2101.09964",k:"pf",pre:1},
+ {y:2021,t:"Stability, evolution and switching of ferroelectric domain structures in lead-free BaZr0.2Ti0.8O3–Ba0.7Ca0.3TiO3: Thermodynamic analysis and phase-field simulations",a:"S. Bandyopadhyay, T. Jogi, R. Ramadurai, S. Bhattacharyya",v:"arXiv preprint 2101.03066",u:"https://arxiv.org/abs/2101.03066",k:"fe",pre:1},
+ {y:2019,t:"Realization of rhombohedral, mixed, and tetragonal like phases of BiFeO3 and ferroelectric domain engineering using a strain tuning layer on LaAlO3(001) substrate",a:"M. M. Saj Mohan, S. Bandyopadhyay, T. Jogi, S. Bhattacharyya, R. Ramadurai",v:"Journal of Applied Physics 125 (1)",d:"10.1063/1.5054372",k:"fe"},
+ {y:2016,t:"Evolution of interfacial dislocation networks in particle-strengthened alloy systems during high temperature creep: A discrete dislocation dynamics study",a:"T. Jogi, S. Bhattacharyya",v:"Transactions of the Indian Institute of Metals 69 (2), 507–512",d:"10.1007/s12666-015-0774-7",k:"dd"},
+ {y:2016,t:"A phase-field study of domain dynamics in ferroelectric BCT–BZT system",a:"S. Bandyopadhyay, T. Jogi, K. Miriyala, R. Ramadurai, S. Bhattacharyya",v:"MRS Advances 1 (40), 2783–2788",d:"10.1557/adv.2016.384",k:"fe"}
+];
+const K={all:"All",pf:"Phase-field",dd:"Dislocations",h:"Hydrogen",fe:"Ferroelectrics",data:"Data & ontologies"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById('chips'),list=document.getElementById('pubs');
+let cur='all';try{cur=localStorage.getItem('pubf')||'all'}catch(e){}
+if(!K[cur])cur='all';
+function render(){
+  chips.innerHTML=Object.keys(K).map(k=>{const n=k==='all'?P.length:P.filter(p=>p.k===k).length;return `<button type="button" data-k="${k}" aria-pressed="${k===cur}">${K[k]} · ${n}</button>`}).join('');
+  const f=P.filter(p=>cur==='all'||p.k===cur);let last=0,h='';
+  for(const p of f){
+    if(p.y!==last){h+=`<li class="yr">${p.y}</li>`;last=p.y}
+    const href=p.u||(p.d?`https://doi.org/${p.d}`:'');
+    h+=`<li class="pub"><h3>${esc(p.t)}</h3><div class="au">${esc(p.a).replace('T. Jogi','<b>T. Jogi</b>')}</div><div class="ve"><em>${esc(p.v)}</em><span class="tag">${K[p.k]}</span>${p.pre?'<span class="tag">Preprint</span>':''}${p.press?'<span class="tag new">In press</span>':''}${p.talk?'<span class="tag">Conference talk</span>':''}${p.thesis?'<span class="tag">Thesis</span>':''}</div>${href?`<a class="doi" href="${esc(href)}">${p.u?'arXiv':'DOI'} ↗</a>`:''}</li>`;
+  }
+  list.innerHTML=h;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('pubf',cur)}catch(e){}render()});
+render();
+
+/* micrograph */
+const svg=document.getElementById('micro');
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const S=58,G=12,cols=8,rows=6;let g='';
+for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+  const w=S-6+r()*10,h=S-6+r()*10,x=j*(S+G)-20+(S-w)/2+(r()-.5)*4,y=i*(S+G)-14+(S-h)/2+(r()-.5)*4;
+  g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(6+r()*5).toFixed(1)}" fill="var(--gp)"/>`;
+  g+=`<rect x="${(x+2).toFixed(1)}" y="${(y+2).toFixed(1)}" width="${(w-4).toFixed(1)}" height="${(h-4).toFixed(1)}" rx="6" fill="none" stroke="var(--g)" stroke-opacity=".35"/>`;
+}
+/* dislocation lines along channels */
+const chX=j=>j*(S+G)-20-G/2+0, chY=i=>i*(S+G)-14-G/2;
+let d='';
+for(const i of [1,3,4]){let y=chY(i),p=`M-10 ${y.toFixed(1)}`;for(let x=0;x<=420;x+=35){p+=` S${(x+12).toFixed(1)} ${(y+(r()-.5)*6).toFixed(1)} ${(x+35).toFixed(1)} ${(y+(r()-.5)*3).toFixed(1)}`}d+=`<path d="${p}"/>`}
+for(const j of [2,5]){let x=chX(j),p=`M${x.toFixed(1)} -10`;for(let y=0;y<=320;y+=35){p+=` S${(x+(r()-.5)*6).toFixed(1)} ${(y+12).toFixed(1)} ${(x+(r()-.5)*3).toFixed(1)} ${(y+35).toFixed(1)}`}d+=`<path d="${p}"/>`}
+/* a few loops bowing into channels */
+for(let n=0;n<5;n++){const i=1+Math.floor(r()*4),j=1+Math.floor(r()*6),x=chX(j),y=chY(i);d+=`<path d="M${x-30} ${y} q15 ${(r()>.5?1:-1)*7} 30 0 t30 0"/>`}
+svg.innerHTML=`<rect width="400" height="300" fill="var(--g)"/>${g}<g fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" class="dl">${d}</g>`;
+}
+</script>
+<style>.dl path{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.4s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}</style>
+</body>
+</html>
