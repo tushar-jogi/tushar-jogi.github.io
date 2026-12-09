@@ -233,25 +233,7 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 
 <script>
 {
-const P=[
- {y:2026,t:"Translational incompatibility controls dislocation-associated grooves in ordered γ′ precipitates",a:"T. Jogi",v:"Materialia, 102971",d:"10.1016/j.mtla.2026.102971",k:"dd",press:1},
- {y:2026,t:"A spectral–Newton finite-strain microelasticity framework for coherent transformations",a:"T. Jogi, P. Eisenlohr, F. Roters",v:"Computational Materials Science 271, 114803",d:"10.1016/j.commatsci.2026.114803",k:"pf"},
- {y:2026,t:"A 2D and 3D microstructural descriptor approach to bainitic steels: Insights from phase-field simulations",a:"D. K. Nerella, T. Jogi, O. Gülbay, M. A. Ali, O. Shchyglo, I. Steinbach",v:"Acta Materialia, 122340",d:"10.1016/j.actamat.2026.122340",k:"pf"},
- {y:2026,t:"A chemo-mechanically coupled phase-field damage model for simulating hydrogen embrittlement",a:"A. Kannan, M. Diehl, T. Jogi, F. Roters",v:"Materials Science and Engineering Congress 2026, Darmstadt",k:"h",talk:1},
- {y:2025,t:"Dislocation cartography: Representations and unsupervised classification of dislocation networks with unique fingerprints",a:"B. Udofia, T. Jogi, M. Stricker",v:"APL Machine Learning 3 (1)",d:"10.1063/5.0224710",k:"dd"},
- {y:2025,t:"StahlDigital: Ontology-based workflows for the steel industry",a:"F. Roters, A. Aslam, Y. Bai, … T. Jogi, … D. Helm",v:"Advanced Engineering Materials 27 (8), 2402148",d:"10.1002/adem.202402148",k:"data"},
- {y:2025,t:"LLM-supported collaborative ontology design for data and knowledge management platforms",a:"J. Kampars, G. Mosāns, T. Jogi, F. Roters, N. Vajragupta",v:"Frontiers in Big Data 8, 1676477",d:"10.3389/fdata.2025.1676477",k:"data"},
- {y:2025,t:"Studying hydrogen embrittlement with DAMASK",a:"A. Kannan, M. Diehl, T. Jogi, S. Roongta, F. Roters",v:"5th International Conference on Metals & Hydrogen, Ghent",k:"h",talk:1},
- {y:2024,t:"Splitting instability in superalloys: A phase-field study",a:"T. Jogi, S. Shenoy, R. Sankarasubramanian, A. Choudhury, S. Bhattacharyya",v:"arXiv preprint 2401.13151",u:"https://arxiv.org/abs/2401.13151",k:"pf",pre:1},
- {y:2023,t:"Role of electrostriction on domain switching near the morphotropic phase region in a ferroelectric solid solution: Thermodynamic analysis and phase-field simulations",a:"S. Bandyopadhyay, S. M. Vaishnavi, T. Jogi, R. Ramadurai, S. Bhattacharyya",v:"Physical Review B 108 (13), 134116",d:"10.1103/PhysRevB.108.134116",k:"fe"},
- {y:2021,t:"Interfacial dislocation network in precipitation strengthened alloys during creep: a discrete dislocation dynamics (DDD) study in three dimensions",a:"T. Jogi, S. Bhattacharyya",v:"Modelling and Simulation in Materials Science and Engineering 29 (3), 035010",d:"10.1088/1361-651X/abe0a8",k:"dd"},
- {y:2021,t:"Computational modelling and simulations of process–microstructure–property relations in model Ni-base superalloys",a:"T. Jogi",v:"PhD thesis, IIT Hyderabad",k:"pf",thesis:1},
- {y:2021,t:"Formation of solid-state dendrites under the influence of coherency stresses: A diffuse interface approach",a:"B. Bhadak, T. Jogi, S. Bhattacharyya, A. Choudhury",v:"arXiv preprint 2101.09964",u:"https://arxiv.org/abs/2101.09964",k:"pf",pre:1},
- {y:2021,t:"Stability, evolution and switching of ferroelectric domain structures in lead-free BaZr0.2Ti0.8O3–Ba0.7Ca0.3TiO3: Thermodynamic analysis and phase-field simulations",a:"S. Bandyopadhyay, T. Jogi, R. Ramadurai, S. Bhattacharyya",v:"arXiv preprint 2101.03066",u:"https://arxiv.org/abs/2101.03066",k:"fe",pre:1},
- {y:2019,t:"Realization of rhombohedral, mixed, and tetragonal like phases of BiFeO3 and ferroelectric domain engineering using a strain tuning layer on LaAlO3(001) substrate",a:"M. M. Saj Mohan, S. Bandyopadhyay, T. Jogi, S. Bhattacharyya, R. Ramadurai",v:"Journal of Applied Physics 125 (1)",d:"10.1063/1.5054372",k:"fe"},
- {y:2016,t:"Evolution of interfacial dislocation networks in particle-strengthened alloy systems during high temperature creep: A discrete dislocation dynamics study",a:"T. Jogi, S. Bhattacharyya",v:"Transactions of the Indian Institute of Metals 69 (2), 507–512",d:"10.1007/s12666-015-0774-7",k:"dd"},
- {y:2016,t:"A phase-field study of domain dynamics in ferroelectric BCT–BZT system",a:"S. Bandyopadhyay, T. Jogi, K. Miriyala, R. Ramadurai, S. Bhattacharyya",v:"MRS Advances 1 (40), 2783–2788",d:"10.1557/adv.2016.384",k:"fe"}
-];
+let P=[];
 const K={all:"All",pf:"Phase-field",dd:"Dislocations",h:"Hydrogen",fe:"Ferroelectrics",data:"Data & ontologies"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chips=document.getElementById('chips'),list=document.getElementById('pubs');
@@ -263,12 +245,13 @@ function render(){
   for(const p of f){
     if(p.y!==last){h+=`<li class="yr">${p.y}</li>`;last=p.y}
     const href=p.u||(p.d?`https://doi.org/${p.d}`:'');
-    h+=`<li class="pub"><h3>${esc(p.t)}</h3><div class="au">${esc(p.a).replace('T. Jogi','<b>T. Jogi</b>')}</div><div class="ve"><em>${esc(p.v)}</em><span class="tag">${K[p.k]}</span>${p.pre?'<span class="tag">Preprint</span>':''}${p.press?'<span class="tag new">In press</span>':''}${p.talk?'<span class="tag">Conference talk</span>':''}${p.thesis?'<span class="tag">Thesis</span>':''}</div>${href?`<a class="doi" href="${esc(href)}">${p.u?'arXiv':'DOI'} ↗</a>`:''}</li>`;
+    h+=`<li class="pub"><h3>${esc(p.t)}</h3><div class="au">${esc(p.a).replace('T. Jogi','<b>T. Jogi</b>')}</div><div class="ve"><em>${esc(p.v)}</em><span class="tag">${K[p.k]}</span>${p.pre?'<span class="tag">Preprint</span>':''}${p.press?'<span class="tag new">In press</span>':''}${p.talk?'<span class="tag">Conference talk</span>':''}${p.thesis?'<span class="tag">Thesis</span>':''}${p.auto?'<span class="tag">New</span>':''}</div>${href?`<a class="doi" href="${esc(href)}">${p.u?'arXiv':'DOI'} ↗</a>`:''}</li>`;
   }
   list.innerHTML=h;
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('pubf',cur)}catch(e){}render()});
 render();
+fetch('publications.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=(j.items||[]).slice().sort((x,y)=>y.y-x.y);render()}).catch(()=>{list.innerHTML='<li class="yr">The publication list could not be loaded. See Google Scholar for the full list.</li>'});
 
 /* Reading Lab: add the newest entry at the top */
 const R=[
