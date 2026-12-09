@@ -35,7 +35,7 @@ nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
 </style>
-<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="#reads">Reading Lab</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="reading-lab.html">Reading Lab</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -175,20 +175,22 @@ nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:
 
 <style>
 #reads{border-top:1px solid var(--line)}
-.rd{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.rd li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:20px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
-.rd time{font:600 15px "Inter Tight";color:var(--mute);white-space:nowrap}
-.rd h3{font:600 18px/1.35 "Inter Tight";margin-bottom:4px}
-.rd h3 a{text-decoration:none}.rd h3 a:hover{text-decoration:underline}
-.rd .au{font-size:15px;color:var(--mute)}
-.rd .note{margin:10px 0 0;font-size:15.5px;max-width:72ch}
-.rd .tg{margin-top:10px}
-@media(max-width:600px){.rd li{grid-template-columns:minmax(0,1fr);gap:6px}}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:start}
+.rl .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.rl .go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.latest{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.latest .k{font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.latest h3{font:600 18px/1.35 "Inter Tight";margin-bottom:4px}.latest h3 a{text-decoration:none}
+.latest .au{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.rl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="reads" class="band"><div class="wrap">
-  <h2>Reading Lab</h2>
-  <p class="lede">Papers I read this week and found worth passing on, with a line on why.</p>
-  <ol class="rd" id="rd"></ol>
+<section id="reads" class="band"><div class="wrap rl">
+  <div>
+    <h2>Reading Lab</h2>
+    <p class="lede" style="margin-bottom:20px">Papers I read each week and found worth passing on, with a line on why.</p>
+    <a class="go" href="reading-lab.html">Open the Reading Lab →</a>
+  </div>
+  <div class="latest" id="latest"><div class="k">This week</div><h3>Loading…</h3></div>
 </div></section>
 
 <style>
@@ -253,12 +255,12 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 render();
 fetch('publications.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=(j.items||[]).slice().sort((x,y)=>y.y-x.y);render()}).catch(()=>{list.innerHTML='<li class="yr">The publication list could not be loaded. See Google Scholar for the full list.</li>'});
 
-/* Reading Lab: add the newest entry at the top */
-const R=[
- {w:"2026-12-07",t:"All molar Gibbs free energies are chemical potentials",a:"L.-Q. Chen, J. C. Mauro",v:"MRS Bulletin 51 (3), 226–234 (2026)",u:"https://doi.org/10.1557/s43577-026-01065-3",n:"A short, sharp argument that the molar Gibbs free energy of any phase, compound or solution is itself a chemical potential, uniform across a heterogeneous system at equilibrium. The authors go as far as proposing that CALPHAD's \u201cGibbs energy\u201d be called a chemical potential. A useful prompt to re-check how we write driving forces in phase-field free-energy functionals.",g:["Thermodynamics","CALPHAD","Phase-field"]}
-];
-const fmt=s=>{const [Y,M,D]=s.split('-').map(Number);return 'Week of '+new Date(Y,M-1,D).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
-document.getElementById('rd').innerHTML=R.map(r=>`<li><time datetime="${esc(r.w)}">${esc(fmt(r.w))}</time><div><h3><a href="${esc(r.u)}">${esc(r.t)}</a></h3><div class="au">${esc(r.a)} · <em>${esc(r.v)}</em></div><p class="note">${esc(r.n)}</p><div class="tg">${r.g.map(x=>`<span class="tag" style="margin:0 6px 0 0">${esc(x)}</span>`).join('')}</div></div></li>`).join('');
+/* Reading Lab teaser: newest entry from reading.json */
+fetch('reading.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  const r=(j.items||[])[0],box=document.getElementById('latest');if(!r){box.innerHTML='';return}
+  const [Y,M,D]=r.w.split('-').map(Number);
+  box.innerHTML=`<div class="k">Latest · week of ${esc(new Date(Y,M-1,D).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</div><h3><a href="${esc(r.u)}">${esc(r.t)}</a></h3><div class="au">${esc(r.a)} · <em>${esc(r.v)}</em></div>`;
+}).catch(()=>{document.getElementById('latest').style.display='none'});
 
 /* micrograph */
 const svg=document.getElementById('micro');

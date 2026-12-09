@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Lab – Tushar Jogi</title>
+<meta name="description" content="Papers in computational materials science that Tushar Jogi read each week and found worth passing on, with a short note on why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Reading Lab: companion page to the main site, same tokens and type.
+   A reading log: week stamps hang in the margin, notes read like marginalia. */
+:root{color-scheme:light dark;--bg:light-dark(#eceeed,#121516);--panel:light-dark(#f8f9f8,#1b1f21);--ink:light-dark(#141819,#e7eaea);--mute:light-dark(#566063,#9aa5a8);--line:light-dark(#d3d8d8,#2c3335);--acc:light-dark(#c8243a,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1240px;display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}nav b a{text-decoration:none}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover,nav a[aria-current]{color:var(--ink)}
+@media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
+</style>
+<nav><div class="wrap"><b><a href="index.html">Tushar Jogi</a></b><a href="index.html#research">Research</a><a href="index.html#software">Software</a><a href="index.html#publications">Publications</a><a href="reading-lab.html" aria-current="page">Reading Lab</a><a href="index.html#contact">Contact</a></div></nav>
+
+<style>
+header h1{font-size:clamp(38px,5vw,56px);font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+header p{color:var(--mute);max-width:60ch;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.tools input{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);flex:1 1 260px;max-width:420px}
+.tools input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:500 14.5px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-top:14px}
+</style>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>Reading Lab</h1>
+  <p>Papers I read each week and found worth passing on, with a line on why. Mostly phase-field, dislocations, plasticity, hydrogen in metals and computational thermodynamics.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search titles, authors, notes" aria-label="Search the Reading Lab">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+</div></header>
+
+<style>
+.mo{font:600 15px "Inter Tight";color:var(--mute);padding:26px 0 8px;border-bottom:1px solid var(--line);list-style:none}
+.rd{list-style:none;margin:0;padding:0}
+.rd li.e{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rd time{font:600 15px/1.4 "Inter Tight";white-space:nowrap}
+.rd time small{display:block;font:400 13.5px Inter;color:var(--mute)}
+.rd h3{font:600 19px/1.35 "Inter Tight";margin-bottom:4px}
+.rd h3 a{text-decoration:none}.rd h3 a:hover{text-decoration:underline}
+.rd .au{font-size:15px;color:var(--mute)}
+.rd .note{margin:12px 0 0;font-size:16px;max-width:72ch;padding-left:14px;border-left:2px solid var(--acc)}
+.tg{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:13px;padding:1px 8px;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+.empty{padding:40px 0;color:var(--mute)}
+.more{margin:28px 0 0;font:500 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){.rd li.e{grid-template-columns:minmax(0,1fr);gap:6px}.rd time small{display:inline;margin-left:6px}}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <ol class="rd" id="rd"><li class="empty">Loading…</li></ol>
+  <button class="more" id="more" type="button" hidden>Show older reads</button>
+</div></main>
+<footer><div class="wrap" style="max-width:1240px"><a href="index.html">← Back to the main site</a> · © 2026 Tushar Jogi</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PAGE=12;
+const day=s=>{const [Y,M,D]=s.split('-').map(Number);return new Date(Y,M-1,D)};
+const list=document.getElementById('rd'),chips=document.getElementById('chips'),q=document.getElementById('q'),count=document.getElementById('count'),more=document.getElementById('more');
+let R=[],tag='All',shown=PAGE;
+
+function filtered(){
+  const s=q.value.trim().toLowerCase();
+  return R.filter(r=>(tag==='All'||(r.g||[]).includes(tag))&&(!s||[r.t,r.a,r.v,r.n,(r.g||[]).join(' ')].join(' ').toLowerCase().includes(s)));
+}
+function render(){
+  const tags=['All',...[...new Set(R.flatMap(r=>r.g||[]))].sort()];
+  chips.innerHTML=tags.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('');
+  const f=filtered(),v=f.slice(0,shown);
+  count.textContent=`${f.length} ${f.length===1?'paper':'papers'}${tag!=='All'||q.value.trim()?' match':''}`;
+  if(!f.length){list.innerHTML='<li class="empty">Nothing matches that yet.</li>';more.hidden=true;return}
+  let last='',h='';
+  for(const r of v){
+    const d=day(r.w),m=d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    if(m!==last){h+=`<li class="mo">${esc(m)}</li>`;last=m}
+    h+=`<li class="e" id="${esc(r.w)}-${esc((r.t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40))}"><time datetime="${esc(r.w)}">${esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}<small>week of</small></time><div><h3><a href="${esc(r.u)}">${esc(r.t)}</a></h3><div class="au">${esc(r.a)} · <em>${esc(r.v)}</em></div>${r.n?`<p class="note">${esc(r.n)}</p>`:''}<div class="tg">${(r.g||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></li>`;
+  }
+  list.innerHTML=h;
+  more.hidden=f.length<=shown;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;shown=PAGE;render()});
+q.addEventListener('input',()=>{shown=PAGE;render()});
+more.addEventListener('click',()=>{shown+=PAGE;render()});
+fetch('reading.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  R=(j.items||[]).slice().sort((a,b)=>b.w.localeCompare(a.w));render();
+  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+}).catch(()=>{list.innerHTML='<li class="empty">The reading list could not be loaded.</li>'});
+}
+</script>
+</body>
+</html>

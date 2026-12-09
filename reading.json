@@ -1,0 +1,18 @@
+{
+ "_note": "Reading Lab entries, newest first. w = Monday of the week (YYYY-MM-DD), t title, a authors, v venue, u link, n note, g tags.",
+ "items": [
+  {
+   "w": "2026-12-07",
+   "t": "All molar Gibbs free energies are chemical potentials",
+   "a": "L.-Q. Chen, J. C. Mauro",
+   "v": "MRS Bulletin 51 (3), 226–234 (2026)",
+   "u": "https://doi.org/10.1557/s43577-026-01065-3",
+   "n": "A short, sharp argument that the molar Gibbs free energy of any phase, compound or solution is itself a chemical potential, uniform across a heterogeneous system at equilibrium. The authors go as far as proposing that CALPHAD's “Gibbs energy” be called a chemical potential. A useful prompt to re-check how we write driving forces in phase-field free-energy functionals.",
+   "g": [
+    "Thermodynamics",
+    "CALPHAD",
+    "Phase-field"
+   ]
+  }
+ ]
+}
