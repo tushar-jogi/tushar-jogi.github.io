@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tushar Jogi – Computational Materials Science</title>
-<meta name="claude:search" content="A personal academic website for a computational materials scientist. It presents research themes in phase-field modelling, dislocation dynamics and crystal plasticity, a scientific software, a filterable publication list with DOI links, a weekly reading list of papers, career history and contact details. The header shows a drawn alloy microstructure of cuboidal precipitates with dislocation lines in the matrix channels. Similar to a researcher homepage or academic portfolio.">
+<meta name="claude:search" content="A personal academic website for a computational materials scientist. It presents research themes in phase-field modelling, dislocation dynamics and crystal plasticity, a scientific software, a filterable publication list with DOI links, a weekly reading list of papers (Reading Lab), career history and contact details. The header shows a drawn alloy microstructure of cuboidal precipitates with dislocation lines in the matrix channels. Similar to a researcher homepage or academic portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
 </style>
-<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="#reads">Weekly reads</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="#reads">Reading Lab</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -186,7 +186,7 @@ nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:
 @media(max-width:600px){.rd li{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
 <section id="reads" class="band"><div class="wrap">
-  <h2>Weekly reads</h2>
+  <h2>Reading Lab</h2>
   <p class="lede">Papers I read this week and found worth passing on, with a line on why.</p>
   <ol class="rd" id="rd"></ol>
 </div></section>
@@ -270,7 +270,7 @@ function render(){
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('pubf',cur)}catch(e){}render()});
 render();
 
-/* Weekly reads: add the newest entry at the top */
+/* Reading Lab: add the newest entry at the top */
 const R=[
  {w:"2026-12-07",t:"All molar Gibbs free energies are chemical potentials",a:"L.-Q. Chen, J. C. Mauro",v:"MRS Bulletin 51 (3), 226–234 (2026)",u:"https://doi.org/10.1557/s43577-026-01065-3",n:"A short, sharp argument that the molar Gibbs free energy of any phase, compound or solution is itself a chemical potential, uniform across a heterogeneous system at equilibrium. The authors go as far as proposing that CALPHAD's \u201cGibbs energy\u201d be called a chemical potential. A useful prompt to re-check how we write driving forces in phase-field free-energy functionals.",g:["Thermodynamics","CALPHAD","Phase-field"]}
 ];
