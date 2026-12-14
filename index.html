@@ -35,7 +35,7 @@ nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
 </style>
-<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="blog.html">Blog</a><a href="reading-lab.html">Reading Lab</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Tushar Jogi</b><a href="#research">Research</a><a href="#software">Software</a><a href="#publications">Publications</a><a href="blog.html">SPANDAN</a><a href="reading-lab.html">Reading Lab</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -61,7 +61,7 @@ nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:
     <h1>Tushar Jogi</h1>
     <p class="role">Postdoctoral researcher, computational materials science<br><span>Max Planck Institute for Sustainable Materials, Düsseldorf</span></p>
     <p class="bio">I build physics-based models that connect how metals and alloys are processed, the microstructures they form, and the properties that follow. My work spans phase-field models of phase transformations, discrete dislocation dynamics, multi-physics crystal plasticity and the scientific software behind them, from GPU solvers to DAMASK. I currently develop constitutive models for hydrogen-sensitive plasticity in FCC and BCC metals.</p>
-    <p class="news"><span>New</span><a href="https://doi.org/10.1016/j.mtla.2026.102971">Translational incompatibility controls dislocation-associated grooves in ordered γ′ precipitates</a>, <em>Materialia</em>, in press.</p>
+    <p class="news"><span>New</span><a href="https://doi.org/10.1016/j.mtla.2026.102971">Translational incompatibility controls dislocation-associated grooves in ordered γ′ precipitates</a>, <em>Materialia</em><span data-press="10.1016/j.mtla.2026.102971">, in press</span>.</p>
     <div class="links">
       <a class="pri" href="#publications">Publications</a>
       <a href="https://www.mpie.de/person/134427/2890953">MPI-SusMat profile</a>
@@ -253,7 +253,7 @@ function render(){
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('pubf',cur)}catch(e){}render()});
 render();
-fetch('publications.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=(j.items||[]).slice().sort((x,y)=>y.y-x.y);render()}).catch(()=>{list.innerHTML='<li class="yr">The publication list could not be loaded. See Google Scholar for the full list.</li>'});
+fetch('publications.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{P=(j.items||[]).slice().sort((x,y)=>y.y-x.y);render();document.querySelectorAll('[data-press]').forEach(s=>{const q=P.find(p=>(p.d||'').toLowerCase()===s.dataset.press.toLowerCase());if(q&&!q.press)s.remove()})}).catch(()=>{list.innerHTML='<li class="yr">The publication list could not be loaded. See Google Scholar for the full list.</li>'});
 
 /* Reading Lab teaser: newest entry from reading.json */
 fetch('reading.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{

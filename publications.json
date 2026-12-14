@@ -1,5 +1,5 @@
 {
- "_note": "Publications shown on the website. New papers are added automatically each week from OpenAlex (author A5039324835). Keys: y year, t title, a authors, v venue, d DOI, u link (if no DOI), k theme (pf, dd, h, fe, data), pre preprint, talk conference talk, thesis, press in press, auto added by the tracker. Add a DOI or title to 'ignore' to keep a work off the site.",
+ "_note": "Publications shown on the website. New papers are added automatically each week from OpenAlex (author A5039324835). Keys: y year, t title, a authors, v venue, d DOI, u link (if no DOI), k theme (pf, dd, h, fe, data), pre preprint, talk conference talk, thesis, press in press (cleared automatically once Crossref shows the paper in an issue), auto added by the tracker. Add a DOI or title to 'ignore' to keep a work off the site.",
  "ignore": [],
  "items": [
   {
@@ -8,8 +8,7 @@
    "a": "T. Jogi",
    "v": "Materialia, 102971",
    "d": "10.1016/j.mtla.2026.102971",
-   "k": "dd",
-   "press": 1
+   "k": "dd"
   },
   {
    "y": 2026,

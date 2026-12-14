@@ -1,8 +1,14 @@
-"""Add new papers by Tushar Jogi from OpenAlex to publications.json.
+"""Keep publications.json up to date.
 
-Runs weekly from .github/workflows/update-publications.yml. It only adds
-works that are not on the site yet (matched by DOI, arXiv id or title) and
-never changes or removes existing entries, so hand edits are kept.
+Runs weekly from .github/workflows/update-publications.yml and does two things:
+
+1. Adds new papers by Tushar Jogi from OpenAlex that are not on the site yet
+   (matched by DOI, arXiv id or title).
+2. Checks every entry marked "press" (in press) against Crossref. Once the
+   journal has put the paper in an issue (it has a volume or a print date),
+   the "press" flag is removed and the volume is added to the venue.
+
+Nothing else in existing entries is changed or removed, so hand edits are kept.
 
 Usage: python scripts/update_publications.py [--from-file sample.json]
 """
@@ -21,6 +27,7 @@ URL = (
     "&select=title,publication_year,doi,type,primary_location,authorships,ids"
     "&mailto=tushar-jogi@users.noreply.github.com"
 )
+CROSSREF = "https://api.crossref.org/works/{}?mailto=tushar-jogi@users.noreply.github.com"
 SKIP_TYPES = {"paratext", "dataset", "erratum", "retraction", "peer-review", "editorial", "letter"}
 
 # Theme guessed from the title; first match wins.
@@ -83,6 +90,36 @@ def theme(title):
     return "pf"
 
 
+def published_issue(doi):
+    """Return (published, volume) for a DOI according to Crossref."""
+    try:
+        req = urllib.request.Request(CROSSREF.format(doi), headers={"User-Agent": "tushar-jogi.github.io publication tracker"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            m = json.load(r)["message"]
+    except Exception as e:  # network trouble: leave the entry as it is
+        print(f"Could not check {doi}: {e}")
+        return False, None
+    vol = m.get("volume")
+    return bool(vol or m.get("published-print") or m.get("journal-issue")), vol
+
+
+def refresh_press(items):
+    """Clear the in-press flag of papers that now appear in an issue."""
+    changed = []
+    for it in items:
+        if not it.get("press") or not it.get("d"):
+            continue
+        done, vol = published_issue(it["d"])
+        if not done:
+            continue
+        del it["press"]
+        if vol and not re.search(r"\b" + re.escape(str(vol)) + r"\b", it.get("v", "")):
+            journal, _, rest = it.get("v", "").partition(",")
+            it["v"] = f"{journal} {vol}," + rest if rest else f"{journal} {vol}"
+        changed.append(it["t"])
+    return changed
+
+
 def main():
     if "--from-file" in sys.argv:
         works = json.loads(Path(sys.argv[sys.argv.index("--from-file") + 1]).read_text())["results"]
@@ -135,11 +172,16 @@ def main():
             seen_doi.add(doi)
         seen_title.add(norm(title))
 
-    if added:
+    published = [] if "--from-file" in sys.argv else refresh_press(items)
+
+    if added or published:
         items.sort(key=lambda x: -(x.get("y") or 0))
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Added {len(added)} new work(s)")
     for t in added:
+        print(" -", t)
+    print(f"{len(published)} in-press paper(s) now published")
+    for t in published:
         print(" -", t)
 
 
