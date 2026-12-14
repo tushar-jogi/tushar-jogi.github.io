@@ -129,6 +129,17 @@
    "k": "fe"
   },
   {
+   "y": 2019,
+   "t": "Evolution of interfacial dislocation network during low-stress high temperature creep of particle strengthened alloy system using discrete dislocation dynamics simulations",
+   "a": "T. Jogi, S. Bhattacharya",
+   "v": "arXiv preprint 1904.08768",
+   "k": "dd",
+   "auto": 1,
+   "arxiv": "1904.08768",
+   "u": "https://arxiv.org/abs/1904.08768",
+   "pre": 1
+  },
+  {
    "y": 2016,
    "t": "Evolution of interfacial dislocation networks in particle-strengthened alloy systems during high temperature creep: A discrete dislocation dynamics study",
    "a": "T. Jogi, S. Bhattacharyya",
