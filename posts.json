@@ -1,0 +1,4 @@
+{
+ "_note": "Blog posts. Each entry needs a file posts/<slug>.md with the post body in Markdown (math with $...$ and $$...$$). date is YYYY-MM-DD; set draft: true to hide a post.",
+ "posts": []
+}

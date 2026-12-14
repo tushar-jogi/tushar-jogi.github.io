@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog – Tushar Jogi</title>
+<meta name="description" content="A blog post by Tushar Jogi, computational materials scientist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+/* Blog post: the article set like a journal page; serif body, sans headings, math by KaTeX.
+   Same tokens as the main site. */
+:root{color-scheme:light dark;--bg:light-dark(#eceeed,#121516);--panel:light-dark(#f8f9f8,#1b1f21);--ink:light-dark(#141819,#e7eaea);--mute:light-dark(#566063,#9aa5a8);--line:light-dark(#d3d8d8,#2c3335);--acc:light-dark(#c8243a,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:720px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1240px;display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}nav b a{text-decoration:none}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover,nav a[aria-current]{color:var(--ink)}
+@media(max-width:600px){nav b{width:100%}nav .wrap{gap:14px;row-gap:2px}}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="index.html">Tushar Jogi</a></b><a href="index.html#research">Research</a><a href="index.html#publications">Publications</a><a href="blog.html" aria-current="page">Blog</a><a href="reading-lab.html">Reading Lab</a><a href="index.html#contact">Contact</a></div></nav>
+
+<style>
+.back{font-size:15px;color:var(--mute);text-decoration:none}.back:hover{color:var(--ink)}
+.head h1{font-size:clamp(32px,4.6vw,48px);font-weight:700;letter-spacing:-.01em;margin:18px 0 14px}
+.head .sum{font-size:19px;color:var(--mute);margin:0 0 16px}
+.by{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mute);padding-bottom:22px;border-bottom:1px solid var(--line)}
+.by span.t{padding:0 8px;border-radius:4px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:13px}
+article{font:18px/1.7 "Source Serif 4",Georgia,serif;padding-top:8px}
+article>*{max-width:68ch}
+article h2{font-size:27px;font-weight:600;margin:1.8em 0 .5em}
+article h3{font-size:21px;font-weight:600;margin:1.5em 0 .4em}
+article p,article ul,article ol{margin:0 0 1.05em}
+article li{margin:.25em 0}
+article blockquote{margin:1.4em 0;padding:.2em 0 .2em 18px;border-left:3px solid var(--acc);color:var(--mute);font-style:italic}
+article img{display:block;max-width:100%;height:auto;margin:1.6em auto .4em;border-radius:4px}
+article figure{margin:1.6em 0}article figcaption,article img+em{display:block;font:14px/1.5 Inter,sans-serif;color:var(--mute);text-align:center}
+article code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+article pre{position:relative;margin:1.4em 0;max-width:100%;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+article pre code{border:0;padding:0;background:none;font-size:14.5px;overflow-wrap:normal}
+article pre .hljs{background:none;padding:0}
+.copy{position:absolute;top:8px;right:8px;font:500 13px Inter,sans-serif;min-height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+article table{border-collapse:collapse;margin:1.4em 0;font:15px/1.5 Inter,sans-serif;display:block;overflow-x:auto;max-width:100%}
+article th,article td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}
+article th{font-weight:600}
+article hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.pn a{text-decoration:none;display:block;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.pn a:hover{border-color:var(--acc)}.pn small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.pn .nx{text-align:right;grid-column:2}
+.missing{padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--mute);background:var(--panel);margin-top:24px;font:16px Inter,sans-serif}
+@media(max-width:600px){article{font-size:17px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1}}
+</style>
+<main class="band"><div class="wrap">
+  <a class="back" href="blog.html">← All posts</a>
+  <div class="head" id="head"><h1>Loading…</h1></div>
+  <article id="body"></article>
+  <div class="pn" id="pn"></div>
+</div></main>
+<footer><div class="wrap" style="max-width:1240px"><a href="index.html">← Back to the main site</a> · © 2026 Tushar Jogi</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=s=>{const [Y,M,D]=s.split('-').map(Number);return new Date(Y,M-1,D)};
+const fmt=s=>day(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const slug=new URLSearchParams(location.search).get('p')||'';
+const head=document.getElementById('head'),body=document.getElementById('body'),pn=document.getElementById('pn');
+
+/* Keep $…$ and $$…$$ away from Markdown, then typeset them with KaTeX. */
+function renderMarkdown(md){
+  const math=[];
+  const keep=(tex,display)=>{math.push({tex,display});return `@@MATH${math.length-1}@@`};
+  const fences=[];
+  md=md.replace(/```[\s\S]*?```|`[^`\n]+`/g,m=>{fences.push(m);return `@@CODE${fences.length-1}@@`});
+  md=md.replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>keep(t,true))
+       .replace(/\\\[([\s\S]+?)\\\]/g,(_,t)=>keep(t,true))
+       .replace(/\\\(([\s\S]+?)\\\)/g,(_,t)=>keep(t,false))
+       .replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g,(_,pre,t)=>pre+keep(t,false));
+  md=md.replace(/@@CODE(\d+)@@/g,(_,i)=>fences[i]);
+  let html=marked.parse(md,{gfm:true});
+  html=html.replace(/@@MATH(\d+)@@/g,(_,i)=>{
+    const m=math[i];
+    try{return katex.renderToString(m.tex,{displayMode:m.display,throwOnError:false})}catch(e){return esc(m.tex)}
+  });
+  return html;
+}
+
+function fail(msg){document.title='Blog – Tushar Jogi';head.innerHTML='';body.innerHTML=`<div class="missing">${msg} <a href="blog.html">See all posts</a>.</div>`}
+
+fetch('posts.json',{cache:'no-cache'}).then(r=>r.json()).then(async j=>{
+  const all=(j.posts||[]).filter(p=>!p.draft).sort((a,b)=>b.date.localeCompare(a.date));
+  const i=all.findIndex(p=>p.slug===slug);
+  const meta=i>=0?all[i]:(j.posts||[]).find(p=>p.slug===slug);
+  if(!meta){fail('This post could not be found.');return}
+  document.title=`${meta.title} – Tushar Jogi`;
+  head.innerHTML=`<h1>${esc(meta.title)}</h1>${meta.summary?`<p class="sum">${esc(meta.summary)}</p>`:''}<div class="by"><span>Tushar Jogi</span><time datetime="${esc(meta.date)}">${esc(fmt(meta.date))}</time>${meta.minutes?`<span>${esc(meta.minutes)} min read</span>`:''}${(meta.tags||[]).map(t=>`<span class="t">${esc(t)}</span>`).join('')}</div>`;
+  const r=await fetch(`posts/${encodeURIComponent(meta.slug)}.md`,{cache:'no-cache'});
+  if(!r.ok){fail('This post could not be loaded.');return}
+  body.innerHTML=renderMarkdown(await r.text());
+  for(const c of body.querySelectorAll('pre code')){
+    try{hljs.highlightElement(c)}catch(e){}
+    const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+    b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1500)});
+    c.parentElement.appendChild(b);
+  }
+  for(const a of body.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}
+  if(i>=0){
+    const newer=all[i-1],older=all[i+1];
+    pn.innerHTML=(older?`<a href="post.html?p=${encodeURIComponent(older.slug)}"><small>← Older</small>${esc(older.title)}</a>`:'')+(newer?`<a class="nx" href="post.html?p=${encodeURIComponent(newer.slug)}"><small>Newer →</small>${esc(newer.title)}</a>`:'');
+  }
+}).catch(()=>fail('This post could not be loaded.'));
+}
+</script>
+</body>
+</html>
