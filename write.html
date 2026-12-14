@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manage posts – Tushar Jogi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Post manager: a quiet workbench. Post list on the left, editor and live preview on the right.
+   Saves straight to the GitHub repository with the owner's access token. Same tokens as the site. */
+:root{color-scheme:light dark;--bg:light-dark(#eceeed,#121516);--panel:light-dark(#f8f9f8,#1b1f21);--ink:light-dark(#141819,#e7eaea);--mute:light-dark(#566063,#9aa5a8);--line:light-dark(#d3d8d8,#2c3335);--acc:light-dark(#c8243a,#ff5a6e);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15;margin:0}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500;font-size:15px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.del{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[type=text],input[type=date],input[type=password],textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1400px;margin:0 auto;display:flex;gap:20px;align-items:center;padding:12px max(4vw,16px);flex-wrap:wrap}
+nav b{font-family:"Inter Tight";font-weight:600;margin-right:auto}nav b a{text-decoration:none}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}nav a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="index.html">Tushar Jogi</a> · Manage posts</b><a href="blog.html">View blog</a><a href="#" id="logout">Forget token</a></div></nav>
+
+<style>
+.page{max-width:1400px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+.status{min-height:24px;font-size:14.5px;margin:0 0 16px}
+.status.ok{color:var(--ok)}.status.err{color:var(--acc)}
+.setup{max-width:640px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.setup h1{font-size:30px;margin-bottom:10px}
+.setup ol{padding-left:20px;margin:12px 0 20px}.setup li{margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<div class="page">
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="setup" id="setup" hidden>
+    <h1>Connect to GitHub</h1>
+    <p style="margin:0;color:var(--mute)">Posts are saved straight to your <b>tushar-jogi.github.io</b> repository. This needs a GitHub access token, which stays in this browser only.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new">GitHub → Fine-grained token</a>.</li>
+      <li>Repository access: <b>Only select repositories</b> → <b>tushar-jogi.github.io</b>.</li>
+      <li>Repository permissions: <b>Contents → Read and write</b>. Nothing else.</li>
+      <li>Generate the token, copy it, and paste it below.</li>
+    </ol>
+    <label for="tok">Access token</label>
+    <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <p class="hint">Anyone with this browser profile can edit your site while the token is stored. Use “Forget token” on shared computers.</p>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="connect" type="button">Connect</button></div>
+  </section>
+
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.side h2{font-size:20px;margin-bottom:12px}
+.plist{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 8px;cursor:pointer;border-radius:6px}
+.plist button:hover,.plist button[aria-current=true]{background:var(--panel)}
+.plist button:focus-visible{outline:2px solid var(--acc)}
+.plist b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.plist small{color:var(--mute);font-size:13px}
+.plist .dr{color:var(--acc);font-weight:600}
+.empty{color:var(--mute);font-size:14.5px;padding:14px 0}
+.ed{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px}
+.tabs{display:none;gap:8px;margin:18px 0 10px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:13.5px;color:var(--mute)}
+.tools .btn{min-height:36px;font-size:14px;padding:0 12px}
+#md{min-height:460px;resize:vertical;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.pv{min-height:460px;max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:18px 22px;font:17px/1.7 "Source Serif 4",Georgia,serif}
+.pv h1{font-size:30px;margin:0 0 12px}.pv h2{font-size:24px;margin:1.5em 0 .4em}.pv h3{font-size:20px;margin:1.3em 0 .4em}
+.pv p,.pv ul,.pv ol{margin:0 0 1em}.pv img{max-width:100%;height:auto;border-radius:4px}
+.pv code{font:14px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.pv pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}.pv pre code{border:0;padding:0;background:none}
+.pv blockquote{margin:1em 0;padding-left:14px;border-left:3px solid var(--acc);color:var(--mute)}
+.pv .katex-display{overflow-x:auto;overflow-y:hidden}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.actions .sp{margin-left:auto}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:24px;max-width:440px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+dialog h3{font-size:20px;margin-bottom:8px}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}.panes{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.panes.write .pv,.panes.prev #md{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.ed{padding:16px}}
+</style>
+  <section class="app" id="app" hidden>
+    <aside class="side">
+      <div class="row" style="justify-content:space-between"><h2>Posts</h2><button class="btn pri" id="new" type="button">New post</button></div>
+      <ul class="plist" id="plist"></ul>
+    </aside>
+
+    <div class="ed">
+      <h2 id="edTitle" style="font-size:22px;margin-bottom:18px">New post</h2>
+      <div class="grid">
+        <div class="full"><label for="title">Title</label><input id="title" type="text" placeholder="What the post is about"></div>
+        <div><label for="slug">Web address</label><input id="slug" type="text" spellcheck="false"><p class="hint" id="slugHint">post.html?p=…</p></div>
+        <div><label for="date">Date</label><input id="date" type="date"></div>
+        <div class="full"><label for="sum">Summary</label><input id="sum" type="text" placeholder="One sentence shown on the blog page"></div>
+        <div><label for="tags">Tags</label><input id="tags" type="text" placeholder="Phase-field, Dislocations"><p class="hint">Separate with commas.</p></div>
+        <div><span style="display:block;font-size:14px;font-weight:500;margin-bottom:6px">Visibility</span><label class="check"><input id="draft" type="checkbox"> Draft (hidden from the blog)</label></div>
+      </div>
+
+      <div class="tabs" id="tabs" role="group" aria-label="Editor view"><button type="button" data-v="write" aria-pressed="true">Write</button><button type="button" data-v="prev" aria-pressed="false">Preview</button></div>
+      <div class="panes write" id="panes">
+        <div>
+          <div class="tools"><button class="btn" id="imgBtn" type="button">Insert image</button><input id="img" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden><span>Markdown · math with $…$ and $$…$$</span></div>
+          <textarea id="md" aria-label="Post text in Markdown" spellcheck="true" placeholder="Write your post in Markdown.
+
+## A heading
+
+Inline math like $\mu = \partial G / \partial n$, and display equations:
+
+$$\frac{\partial c}{\partial t} = \nabla \cdot M \nabla \frac{\delta F}{\delta c}$$"></textarea>
+        </div>
+        <div class="pv" id="pv" aria-label="Preview"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn pri" id="save" type="button">Publish</button>
+        <span class="hint" id="words" style="margin:0"></span>
+        <span class="sp"></span>
+        <a class="btn" id="view" href="#" style="display:none;align-items:center;text-decoration:none" target="_blank" rel="noopener">View post</a>
+        <button class="btn del" id="del" type="button" hidden>Delete post</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg">
+  <h3>Delete this post?</h3>
+  <p id="dlgText" style="margin:0 0 20px;color:var(--mute)"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="dlgNo" type="button">Cancel</button><button class="btn del" id="dlgYes" type="button">Delete</button></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const REPO='tushar-jogi/tushar-jogi.github.io',BRANCH='main',API=`https://api.github.com/repos/${REPO}/contents/`;
+const KEY='blogToken';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token='';try{token=localStorage.getItem(KEY)||''}catch(e){}
+let posts=[],current=null,busy=false,dirty=false;
+
+const status=(msg,kind='')=>{const s=$('status');s.textContent=msg;s.className='status '+kind};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const slugify=s=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
+const b64enc=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+
+async function gh(path,opts={}){
+  const r=await fetch(API+path+(opts.method?'':`?ref=${BRANCH}`),{...opts,cache:'no-store',headers:{'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===404&&!opts.method)return null;
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status===401?'GitHub did not accept the token. It may have expired.':r.status===403?'The token lacks write access to the repository (Contents: Read and write).':r.status===409?'The file changed on GitHub at the same moment. Try again.':`GitHub error ${r.status}${m?': '+m:''}`)}
+  return opts.method==='DELETE'?true:r.json();
+}
+async function getFile(path){const f=await gh(path);return f?{sha:f.sha,text:b64dec(f.content)}:null}
+async function putFile(path,content,message,sha,isB64=false){
+  return gh(path,{method:'PUT',body:JSON.stringify({message,branch:BRANCH,content:isB64?content:b64enc(content),...(sha?{sha}:{})})});
+}
+async function loadIndex(){
+  const f=await getFile('posts.json');
+  const j=f?JSON.parse(f.text):{posts:[]};
+  return {sha:f&&f.sha,data:j};
+}
+async function saveIndex(mutate,message){
+  for(let attempt=0;attempt<2;attempt++){
+    const {sha,data}=await loadIndex();
+    data.posts=mutate(data.posts||[]).sort((a,b)=>b.date.localeCompare(a.date));
+    try{await putFile('posts.json',JSON.stringify(data,null,1)+'\n',message,sha);posts=data.posts;return}catch(e){if(attempt||!/same moment/.test(e.message))throw e}
+  }
+}
+
+/* Markdown + math, same as post.html */
+function renderMarkdown(md){
+  const math=[],fences=[];
+  const keep=(tex,display)=>{math.push({tex,display});return `@@MATH${math.length-1}@@`};
+  md=md.replace(/```[\s\S]*?```|`[^`\n]+`/g,m=>{fences.push(m);return `@@CODE${fences.length-1}@@`});
+  md=md.replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>keep(t,true)).replace(/\\\[([\s\S]+?)\\\]/g,(_,t)=>keep(t,true)).replace(/\\\(([\s\S]+?)\\\)/g,(_,t)=>keep(t,false)).replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g,(_,pre,t)=>pre+keep(t,false));
+  md=md.replace(/@@CODE(\d+)@@/g,(_,i)=>fences[i]);
+  return marked.parse(md,{gfm:true}).replace(/@@MATH(\d+)@@/g,(_,i)=>{const m=math[i];try{return katex.renderToString(m.tex,{displayMode:m.display,throwOnError:false})}catch(e){return esc(m.tex)}});
+}
+let pvTimer;
+function preview(){
+  clearTimeout(pvTimer);
+  pvTimer=setTimeout(()=>{
+    const md=$('md').value,t=$('title').value.trim();
+    $('pv').innerHTML=(t?`<h1>${esc(t)}</h1>`:'')+(md.trim()?renderMarkdown(md):'<p style="color:var(--mute)">The preview appears here as you write.</p>');
+    const w=(md.match(/\S+/g)||[]).length;$('words').textContent=w?`${w} words · ${Math.max(1,Math.round(w/220))} min read`:'';
+  },150);
+}
+
+function renderList(){
+  const l=$('plist');
+  if(!posts.length){l.innerHTML='<li class="empty">No posts yet. Start with “New post”.</li>';return}
+  l.innerHTML=posts.map(p=>`<li><button type="button" data-s="${esc(p.slug)}" aria-current="${!!current&&current.slug===p.slug}"><b>${esc(p.title)}</b><small>${esc(p.date)}${p.draft?' · <span class="dr">Draft</span>':''}</small></button></li>`).join('');
+}
+function fill(p,body){
+  current=p;
+  $('edTitle').textContent=p?'Edit post':'New post';
+  $('title').value=p?p.title:'';
+  $('slug').value=p?p.slug:'';$('slug').disabled=!!p;
+  $('slugHint').textContent=p?'The web address stays fixed once published.':'Filled in from the title. Letters, numbers and dashes.';
+  $('date').value=p?p.date:today();
+  $('sum').value=p?p.summary||'':'';
+  $('tags').value=p?(p.tags||[]).join(', '):'';
+  $('draft').checked=!!(p&&p.draft);
+  $('md').value=body||'';
+  $('save').textContent=p?'Save changes':'Publish';
+  $('del').hidden=!p;
+  const v=$('view');if(p&&!p.draft){v.href=`post.html?p=${encodeURIComponent(p.slug)}`;v.style.display='inline-flex'}else v.style.display='none';
+  dirty=false;renderList();preview();
+}
+async function open(slug){
+  if(busy)return;
+  if(dirty&&!(await ask('Discard unsaved changes?','Your edits to the current post have not been saved.','Discard')))return;
+  const p=posts.find(x=>x.slug===slug);if(!p)return;
+  status('Loading post…');
+  try{const f=await getFile(`posts/${p.slug}.md`);fill(p,f?f.text:'');status('')}catch(e){status(e.message,'err')}
+}
+
+async function save(){
+  if(busy)return;
+  const title=$('title').value.trim(),body=$('md').value;
+  let slug=current?current.slug:slugify($('slug').value||title);
+  if(!title){status('Add a title first.','err');$('title').focus();return}
+  if(!slug){status('Add a web address made of letters or numbers.','err');$('slug').focus();return}
+  if(!body.trim()){status('The post has no text yet.','err');$('md').focus();return}
+  if(!current){let base=slug,n=2;while(posts.some(p=>p.slug===slug))slug=`${base}-${n++}`}
+  const words=(body.match(/\S+/g)||[]).length;
+  const entry={slug,title,date:$('date').value||today(),summary:$('sum').value.trim(),tags:$('tags').value.split(',').map(t=>t.trim()).filter(Boolean),minutes:Math.max(1,Math.round(words/220))};
+  if($('draft').checked)entry.draft=true;
+  busy=true;$('save').disabled=true;status(current?'Saving…':'Publishing…');
+  try{
+    const old=await getFile(`posts/${slug}.md`);
+    await putFile(`posts/${slug}.md`,body.endsWith('\n')?body:body+'\n',`${current?'Update':'Add'} blog post: ${title}`,old&&old.sha);
+    await saveIndex(list=>[...list.filter(p=>p.slug!==slug),entry],`${current?'Update':'Add'} blog post: ${title}`);
+    fill(posts.find(p=>p.slug===slug),body);
+    status(entry.draft?'Saved as a draft. It is not shown on the blog.':'Published. The live site updates in about a minute.','ok');
+  }catch(e){status(e.message,'err')}
+  busy=false;$('save').disabled=false;
+}
+
+function ask(title,text,yes){
+  return new Promise(res=>{
+    const d=$('dlg');d.querySelector('h3').textContent=title;$('dlgText').textContent=text;$('dlgYes').textContent=yes;
+    const done=v=>{d.close();$('dlgYes').onclick=$('dlgNo').onclick=null;res(v)};
+    $('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);d.oncancel=()=>done(false);
+    d.showModal();
+  });
+}
+async function del(){
+  if(busy||!current)return;
+  const p=current;
+  if(!(await ask('Delete this post?',`“${p.title}” will be removed from your blog and its file deleted from the repository. You can still recover it from the repository's history on GitHub.`,'Delete')))return;
+  busy=true;status('Deleting…');
+  try{
+    await saveIndex(list=>list.filter(x=>x.slug!==p.slug),`Delete blog post: ${p.title}`);
+    const f=await getFile(`posts/${p.slug}.md`);
+    if(f)await gh(`posts/${p.slug}.md`,{method:'DELETE',body:JSON.stringify({message:`Delete blog post: ${p.title}`,sha:f.sha,branch:BRANCH})});
+    fill(null,'');status(`Deleted “${p.title}”. The live site updates in about a minute.`,'ok');
+  }catch(e){status(e.message,'err')}
+  busy=false;
+}
+
+async function uploadImage(file){
+  if(!file)return;
+  if(file.size>5*1024*1024){status('Images must be under 5 MB.','err');return}
+  const base=(current?current.slug:slugify($('title').value)||'post');
+  const ext=(file.name.match(/\.[a-z0-9]+$/i)||['.png'])[0].toLowerCase();
+  const name=`${base}-${slugify(file.name.replace(/\.[^.]+$/,''))||'image'}${ext}`;
+  status('Uploading image…');
+  try{
+    const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file)});
+    const old=await getFile(`posts/img/${name}`);
+    await putFile(`posts/img/${name}`,data,`Add image ${name}`,old&&old.sha,true);
+    const ta=$('md'),at=ta.selectionStart,ins=`\n![Caption](posts/img/${name})\n`;
+    ta.setRangeText(ins,at,ta.selectionEnd,'end');ta.focus();dirty=true;preview();
+    status('Image uploaded. Edit “Caption” to describe it. It appears in the preview once the live site updates.','ok');
+  }catch(e){status(e.message,'err')}
+}
+
+async function start(){
+  $('setup').hidden=true;$('app').hidden=false;status('Loading posts…');
+  try{
+    const {data}=await loadIndex();posts=(data.posts||[]).sort((a,b)=>b.date.localeCompare(a.date));
+    fill(null,'');status('');
+    const want=new URLSearchParams(location.search).get('p');if(want)open(want);
+  }catch(e){status(e.message,'err');if(/token/.test(e.message)){$('app').hidden=true;$('setup').hidden=false}}
+}
+
+$('connect').addEventListener('click',async()=>{
+  const t=$('tok').value.trim();if(!t){status('Paste your token first.','err');return}
+  token=t;status('Checking the token…');
+  try{await gh('posts.json');try{localStorage.setItem(KEY,t)}catch(e){}$('tok').value='';start()}catch(e){token='';status(e.message,'err')}
+});
+$('logout').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(KEY)}catch(e){}token='';$('app').hidden=true;$('setup').hidden=false;status('Token removed from this browser.','ok')});
+$('new').addEventListener('click',async()=>{if(dirty&&!(await ask('Discard unsaved changes?','Your edits to the current post have not been saved.','Discard')))return;fill(null,'');$('title').focus()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.s)});
+$('save').addEventListener('click',save);
+$('del').addEventListener('click',del);
+$('imgBtn').addEventListener('click',()=>$('img').click());
+$('img').addEventListener('change',e=>{uploadImage(e.target.files[0]);e.target.value=''});
+$('title').addEventListener('input',()=>{if(!current)$('slug').value=slugify($('title').value);dirty=true;preview()});
+for(const id of ['md','sum','tags','date','draft','slug'])$(id).addEventListener('input',()=>{dirty=true;if(id==='md')preview()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);$('panes').className='panes '+b.dataset.v;preview()});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'&&!$('app').hidden){e.preventDefault();save()}});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+if(token)start();else{$('setup').hidden=false}
+}
+</script>
+</body>
+</html>

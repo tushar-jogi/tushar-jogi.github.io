@@ -32,6 +32,7 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <style>
 header h1{font-size:clamp(38px,5vw,56px);font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
 header p{color:var(--mute);max-width:60ch;margin:0}
+.own{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chips:empty{display:none}
 .chips button{font:500 14.5px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -52,12 +53,13 @@ header p{color:var(--mute);max-width:60ch;margin:0}
 <header class="band" style="padding-bottom:20px"><div class="wrap">
   <h1>Blog</h1>
   <p>Longer notes on the science I work on: phase-field models, dislocations, crystal plasticity, hydrogen in metals, and the software that holds it together.</p>
+  <a class="own" id="own" href="write.html" hidden>Manage posts</a>
   <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
 </div></header>
 <main class="band" style="padding-top:8px"><div class="wrap">
   <ol class="posts" id="posts"><li style="border:0">Loading…</li></ol>
 </div></main>
-<footer><div class="wrap" style="max-width:1240px"><a href="index.html">← Back to the main site</a> · © 2026 Tushar Jogi</div></footer>
+<footer><div class="wrap" style="max-width:1240px"><a href="index.html">← Back to the main site</a> · © 2026 Tushar Jogi · <a href="write.html" style="color:inherit">Manage</a></div></footer>
 
 <script>
 {
@@ -65,6 +67,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const day=s=>{const [Y,M,D]=s.split('-').map(Number);return new Date(Y,M-1,D)};
 const list=document.getElementById('posts'),chips=document.getElementById('chips');
 let P=[],tag='All';
+try{if(localStorage.getItem('blogToken'))document.getElementById('own').hidden=false}catch(e){}
 function render(){
   const tags=[...new Set(P.flatMap(p=>p.tags||[]))].sort();
   chips.innerHTML=tags.length>1?['All',...tags].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join(''):'';
