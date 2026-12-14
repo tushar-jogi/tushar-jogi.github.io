@@ -65,7 +65,7 @@ article hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 @media(max-width:600px){article{font-size:17px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:1}}
 </style>
 <main class="band"><div class="wrap">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a class="back" href="blog.html">← All posts</a><a class="back" id="edit" href="write.html" hidden>Edit or delete this post</a></div>
+  <a class="back" href="blog.html">← All posts</a>
   <div class="head" id="head"><h1>Loading…</h1></div>
   <article id="body"></article>
   <div class="pn" id="pn"></div>
@@ -110,7 +110,6 @@ fetch('posts.json',{cache:'no-cache'}).then(r=>r.json()).then(async j=>{
   const meta=i>=0?all[i]:(j.posts||[]).find(p=>p.slug===slug);
   if(!meta){fail('This post could not be found.');return}
   document.title=`${meta.title} – Tushar Jogi`;
-  try{if(localStorage.getItem('blogToken')){const e=document.getElementById('edit');e.href=`write.html?p=${encodeURIComponent(meta.slug)}`;e.hidden=false}}catch(e){}
   head.innerHTML=`<h1>${esc(meta.title)}</h1>${meta.summary?`<p class="sum">${esc(meta.summary)}</p>`:''}<div class="by"><span>Tushar Jogi</span><time datetime="${esc(meta.date)}">${esc(fmt(meta.date))}</time>${meta.minutes?`<span>${esc(meta.minutes)} min read</span>`:''}${(meta.tags||[]).map(t=>`<span class="t">${esc(t)}</span>`).join('')}</div>`;
   const r=await fetch(`posts/${encodeURIComponent(meta.slug)}.md`,{cache:'no-cache'});
   if(!r.ok){fail('This post could not be loaded.');return}
